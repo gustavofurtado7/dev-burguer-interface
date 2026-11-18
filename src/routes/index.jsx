@@ -1,10 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { Login } from '../containers/Login';
-import { Register } from '../containers/Register';
-import { Home } from '../containers/Home';
-import { Menu } from '../containers/Menu';
+import { Login, Register, Home, Menu, Cart } from '../containers/';
 import { Header } from '../components/Header';
-import { Cart } from '../containers/Cart';
 
 function ProtectedRoute({ children }) {
   return localStorage.getItem('token') ? (

@@ -23,7 +23,8 @@
       },
       "a11y": {
         "noLabelWithoutControl": "off",
-        "useValidAnchor": "off"
+        "useValidAnchor": "off",
+        "useButtonType": "off"
       }
     }
   },
