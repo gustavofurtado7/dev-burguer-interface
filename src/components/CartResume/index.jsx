@@ -23,31 +23,55 @@ export function CartResume() {
 
   const submitOrder = async () => {
     const products = cartProducts.map((product) => {
-      return { id: product.id, quantity: product.quantity };
+      return {
+        id: product.id,
+        quantity: product.quantity,
+        price: product.price,
+      };
     });
-    try {
-      const { status } = await api.post(
-        '/orders',
-        { products },
-        {
-          validateStatus: () => true,
-        },
-      );
 
-      if (status === 200 || status === 201) {
-        setTimeout(() => {
-          navigate('/');
-        }, 2000);
-        clearCart();
-        toast.success('Pedido realizado com sucesso!');
-      } else if (status === 409) {
-        toast.error('Falha ao realizar o seu pedido');
-      } else {
-        throw new Error();
-      }
-    } catch {
-      toast.error('Falha ao realizar o seu pedido. Tente Novamente');
+    try {
+      const { data } = await api.post('/create-payment-intent', { products });
+
+      navigate('/checkout', {
+        state: data,
+      })
+    } catch (err) {
+      toast.error('Erro, tente novamente!', {
+        position: 'top-right',
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'dark',
+      });
     }
+
+    //   try {
+    //     const { status } = await api.post(
+    //       '/orders',
+    //       { products },
+    //       {
+    //         validateStatus: () => true,
+    //       },
+    //     );
+
+    //     if (status === 200 || status === 201) {
+    //       setTimeout(() => {
+    //         navigate('/');
+    //       }, 2000);
+    //       clearCart();
+    //       toast.success('Pedido realizado com sucesso!');
+    //     } else if (status === 409) {
+    //       toast.error('Falha ao realizar o seu pedido');
+    //     } else {
+    //       throw new Error();
+    //     }
+    //   } catch {
+    //     toast.error('Falha ao realizar o seu pedido. Tente Novamente');
+    //   }
   };
 
   return (
@@ -65,7 +89,7 @@ export function CartResume() {
           <p>{formatPrice(finalPrice + deliveryTax)}</p>
         </div>
       </Container>
-      <Button onCLick={submitOrder}>Finalizar Pedidido</Button>
+      <Button onClick={submitOrder}>Finalizar Pedido</Button>
     </div>
   );
 }
