@@ -7,7 +7,7 @@ import { Container } from './styles';
 const STATUS_CONTENT = {
   loading: {
     icon: '...',
-    iconColor: '#9758a6',
+    iconColorKey: 'purple',
     title: 'Verificando pagamento...',
     text: 'Aguarde enquanto confirmamos o status do seu pagamento.',
     redirectPath: '/',
@@ -15,7 +15,7 @@ const STATUS_CONTENT = {
   },
   succeeded: {
     icon: '✓',
-    iconColor: '#2e7d32',
+    iconColorKey: 'successGreen',
     title: 'Pagamento realizado com sucesso!',
     text: 'Obrigado pelo seu pedido! Ele já está sendo preparado.',
     redirectPath: '/',
@@ -23,7 +23,7 @@ const STATUS_CONTENT = {
   },
   processing: {
     icon: '!',
-    iconColor: '#ed6c02',
+    iconColorKey: 'warningOrange',
     title: 'Pagamento em processamento',
     text: 'Seu pagamento está sendo processado. Assim que for confirmado, você será notificado.',
     redirectPath: '/',
@@ -31,7 +31,7 @@ const STATUS_CONTENT = {
   },
   requires_payment_method: {
     icon: '✕',
-    iconColor: '#d32f2f',
+    iconColorKey: 'errorRed',
     title: 'Pagamento não concluído',
     text: 'Não foi possível processar o pagamento. Por favor, tente novamente.',
     redirectPath: '/carrinho',
@@ -39,7 +39,7 @@ const STATUS_CONTENT = {
   },
   default: {
     icon: '✕',
-    iconColor: '#d32f2f',
+    iconColorKey: 'errorRed',
     title: 'Algo deu errado',
     text: 'Não foi possível verificar o status do pagamento.',
     redirectPath: '/carrinho',
@@ -93,7 +93,7 @@ export function CompletePayment() {
   const content = STATUS_CONTENT[status] || STATUS_CONTENT.default;
 
   return (
-    <Container $iconColor={content.iconColor}>
+    <Container $iconColorKey={content.iconColorKey}>
       <div className="status-card" id="payment-status">
         <div className="status-icon" aria-hidden="true">
           {content.icon}

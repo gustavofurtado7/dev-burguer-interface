@@ -37,10 +37,10 @@ export const RightContainer = styled.div`
   max-width: 50%;
 
   background: url("${Background}");
-  background-color: #1e1e1e;
+  background-color: ${({ theme }) => theme.darkBlack};
 
   #register{
-    color: #fff;
+    color: ${({ theme }) => theme.white};
     font-size: 18px;
     font-weight: 800;
     text-align: center;
@@ -52,10 +52,10 @@ export const RightContainer = styled.div`
   }
 `;
 export const Title = styled.h2`
-    font-family: "Road Rage", sans-serif;
+    font-family: ${({ theme }) => theme.roadRageFont};
     font-size: 40px;
     font-weight: 400;
-    color: #9758a6;
+    color: ${({ theme }) => theme.purple};
 `;
 
 export const Form = styled.form`
@@ -68,7 +68,7 @@ export const Form = styled.form`
 `;
 
 export const RequestError = styled.p`
-  color: #cf3057;
+  color: ${({ theme }) => theme.darkRed};
   font-size: 14px;
   font-weight: 600;
   margin: 0;
@@ -91,13 +91,13 @@ export const InputContainer = styled.div`
     label {
         font-size: 18px;
         font-weight: 600;
-        color: #fff;
+        color: ${({ theme }) => theme.white};
     }
 
     p {
       font-size: 14px;
       line-height: 80%;
-      color: #cf3057;
+      color: ${({ theme }) => theme.darkRed};
       font-weight: 600;
       height: 10px;
     }
@@ -105,5 +105,5 @@ export const InputContainer = styled.div`
 
 export const Link = styled(ReactLink)`
   text-decoration: underline;
-  color: #fff;
+  color: ${({ theme }) => theme.white};
 `;

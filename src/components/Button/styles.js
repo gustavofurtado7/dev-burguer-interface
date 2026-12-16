@@ -5,13 +5,13 @@ export const ContainerButton = styled.button`
     height: 52px;
     border: none;
     border-radius: 5px;
-    background-color: #9758a6;
-    font-family: "Road Rage", sans-serif;
+    background-color: ${({ theme }) => theme.purple};
+    font-family: ${({ theme }) => theme.roadRageFont};
     font-size: 30px;
-    color: #fff;
+    color: ${({ theme }) => theme.white};
 
     &:hover {
-        background-color: #6f357c;
+        background-color: ${({ theme }) => theme.secondDarkPurple};
 
     }
 `

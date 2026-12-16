@@ -7,12 +7,12 @@ export const Container = styled.div`
   align-items: center;
   min-height: 100vh;
   padding: 24px;
-  background-color: #f4f4f4;
+  background-color: ${({ theme }) => theme.darkWhite};
 
   .status-card {
     width: 100%;
     max-width: 480px;
-    background: #ffffff;
+    background: ${({ theme }) => theme.white};
     border-radius: 12px;
     padding: 36px;
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
@@ -24,18 +24,18 @@ export const Container = styled.div`
 
     h1 {
       font-size: 24px;
-      color: #333333;
+      color: ${({ theme }) => theme.charcoal};
     }
 
     p {
       font-size: 16px;
-      color: #666666;
+      color: ${({ theme }) => theme.mediumGray};
       line-height: 1.5;
     }
 
     .payment-id {
       font-size: 13px;
-      color: #888888;
+      color: ${({ theme }) => theme.gray};
       word-break: break-all;
     }
   }
@@ -43,8 +43,8 @@ export const Container = styled.div`
   .action-link {
     margin-top: 8px;
     display: inline-block;
-    background-color: #9758a6;
-    color: #ffffff;
+    background-color: ${({ theme }) => theme.purple};
+    color: ${({ theme }) => theme.white};
     padding: 12px 24px;
     border-radius: 6px;
     font-weight: 600;

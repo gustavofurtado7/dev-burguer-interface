@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 export const Container = styled.div`
-    background-color: #1f1f1f;
+    background-color: ${({ theme }) => theme.mainBlack};
     width: 100%;
     height: 72px;
     padding: 0 56px;
@@ -32,21 +32,21 @@ export const Navigation = styled.nav`
 
         hr {
             height: 24px;
-            border: 1px solid #625e5e;
+            border: 1px solid ${({ theme }) => theme.darkGray};
         }
     }
 `;
 
 export const HeaderLink = styled(Link)`
-    color: ${(props) => (props.$isActive ? '#9758a6' : '#fff')};
-    border-bottom: ${(props) => (props.$isactive ? ' 1px solid #9758a6' : 'none')};
+    color: ${({ theme, $isActive }) => ($isActive ? theme.purple : theme.white)};
+    border-bottom: ${({ theme, $isactive }) => ($isactive ? `1px solid ${theme.purple}` : 'none')};
     padding-bottom: 5px;
     text-decoration: none;
     font-size: 14px;
     transition: color 200ms;
 
     &:hover{
-        color: #9758a6;
+        color: ${({ theme }) => theme.purple};
     }
 `;
 
@@ -64,13 +64,13 @@ export const Profile = styled.div`
     font-size: 14px;
 
     p{
-        color: #fff;
+        color: ${({ theme }) => theme.white};
         line-height: 90%;
         font-weight: 300;
 
         span {
             font-weight: 700;
-            color: #9758a6;
+            color: ${({ theme }) => theme.purple};
         }
     }
 `;
@@ -82,7 +82,7 @@ export const LinkContainer = styled.div`
 `;
 
 export const Logout = styled.button`
-    color: #ff3205;
+    color: ${({ theme }) => theme.red};
     text-decoration: none;
     font-weight: 700;
     background-color: transparent;

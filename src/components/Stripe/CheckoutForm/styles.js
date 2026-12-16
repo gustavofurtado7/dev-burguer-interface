@@ -16,21 +16,21 @@ export const Container = styled.div`
   align-items: center;
   min-height: 100vh;
   padding: 24px;
-  background-color: #f4f4f4;
+  background-color: ${({ theme }) => theme.darkWhite};
 
   .checkout-form {
     width: 100%;
     max-width: 500px;
-    background: #ffffff;
+    background: ${({ theme }) => theme.white};
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
     border-radius: 12px;
     padding: 36px;
   }
 
   .submit-button {
-    background: #9758a6;
+    background: ${({ theme }) => theme.purple};
     font-family: Arial, sans-serif;
-    color: #ffffff;
+    color: ${({ theme }) => theme.white};
     border-radius: 6px;
     border: 0;
     padding: 12px 16px;
@@ -56,7 +56,7 @@ export const Container = styled.div`
   }
 
   .payment-message {
-    color: #d32f2f;
+    color: ${({ theme }) => theme.errorRed};
     font-size: 14px;
     line-height: 20px;
     padding-top: 12px;
@@ -67,7 +67,7 @@ export const Container = styled.div`
     width: 20px;
     height: 20px;
     border: 3px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #ffffff;
+    border-top-color: ${({ theme }) => theme.white};
     border-radius: 50%;
     animation: ${spin} 0.8s linear infinite;
   }

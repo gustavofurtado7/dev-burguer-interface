@@ -1,5 +1,6 @@
 import { useNavigate, useResolvedPath } from 'react-router-dom';
 import { UserCircleIcon, ShoppingCartIcon } from '@phosphor-icons/react';
+import { useTheme } from 'styled-components';
 import { useUser } from '../../hooks/UserContext';
 
 import {
@@ -16,6 +17,7 @@ import {
 export function Header() {
   const navigate = useNavigate();
   const { logout, userInfo } = useUser();
+  const theme = useTheme();
 
   const { pathName } = useResolvedPath();
 
@@ -39,7 +41,7 @@ export function Header() {
         </Navigation>
         <Options>
           <Profile>
-            <UserCircleIcon color="#fff" size={24} />
+            <UserCircleIcon color={theme.white} size={24} />
             <div>
               <p>
                 Olá, <span>{userInfo.name}</span>
@@ -48,7 +50,7 @@ export function Header() {
             </div>
           </Profile>
           <LinkContainer>
-            <ShoppingCartIcon color="#fff" size={24} />
+            <ShoppingCartIcon color={theme.white} size={24} />
             <HeaderLink to="/carrinho">Carrinho</HeaderLink>
           </LinkContainer>
         </Options>

@@ -7,12 +7,12 @@ export const Container = styled.div`
   align-items: center;
   min-height: 100vh;
   padding: 24px;
-  background-color: #f4f4f4;
+  background-color: ${({ theme }) => theme.darkWhite};
 
   .status-card {
     width: 100%;
     max-width: 480px;
-    background: #ffffff;
+    background: ${({ theme }) => theme.white};
     border-radius: 12px;
     padding: 36px;
     box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
@@ -31,25 +31,25 @@ export const Container = styled.div`
       justify-content: center;
       font-size: 28px;
       font-weight: 700;
-      color: #ffffff;
-      background-color: ${(props) => props.$iconColor || '#9758a6'};
+      color: ${({ theme }) => theme.white};
+      background-color: ${({ theme, $iconColorKey }) => theme[$iconColorKey] || theme.purple};
     }
 
     h1 {
       font-size: 24px;
-      color: #333333;
+      color: ${({ theme }) => theme.charcoal};
     }
 
     p {
       font-size: 16px;
-      color: #666666;
+      color: ${({ theme }) => theme.mediumGray};
       line-height: 1.5;
     }
 
     .details-table {
       width: 100%;
-      border-top: 1px solid #eeeeee;
-      border-bottom: 1px solid #eeeeee;
+      border-top: 1px solid ${({ theme }) => theme.lightestGray};
+      border-bottom: 1px solid ${({ theme }) => theme.lightestGray};
       padding: 12px 0;
       display: flex;
       flex-direction: column;
@@ -62,11 +62,11 @@ export const Container = styled.div`
         gap: 12px;
 
         .label {
-          color: #888888;
+          color: ${({ theme }) => theme.gray};
         }
 
         .value {
-          color: #333333;
+          color: ${({ theme }) => theme.charcoal};
           font-weight: 600;
           word-break: break-all;
           text-align: right;
@@ -78,8 +78,8 @@ export const Container = styled.div`
   .action-link {
     margin-top: 8px;
     display: inline-block;
-    background-color: #9758a6;
-    color: #ffffff;
+    background-color: ${({ theme }) => theme.purple};
+    color: ${({ theme }) => theme.white};
     padding: 12px 24px;
     border-radius: 6px;
     font-weight: 600;
