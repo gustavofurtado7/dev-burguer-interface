@@ -50,13 +50,22 @@ export function Login() {
       }),
       {
         pending: 'Verificando seus dados',
-        success: 'Login realizado com sucesso!',
+        success: {
+          render() {
+            setTimeout(() => {
+              if (userData?.admin) {
+                navigate('/admin/home');
+              } else {
+                navigate('/');
+              }
+            }, 2000);
+            return 'Login realizado com sucesso';
+          },
+        },
         error: 'Email ou senha inválidos',
       },
     );
     putUserData(userData);
-
-    navigate('/');
   };
 
   return (

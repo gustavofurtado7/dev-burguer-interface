@@ -9,6 +9,7 @@ import {
   Checkout,
 } from '../containers/';
 import { UserLayout } from '../layouts/UserLayout';
+import { AdminLayout } from '../layouts/AdminLayout';
 
 // function ProtectedRoute({ children }) {
 //   return localStorage.getItem('token') ? (
@@ -28,6 +29,11 @@ export function Router() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/complete" element={<CompletePayment />} />
       </Route>
+
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route path="/admin/home" element={<Admin />} />
+      </Route>
+
       <Route path="/login" element={<Login />} />
       <Route path="/cadastro" element={<Register />} />
     </Routes>
